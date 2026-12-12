@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /_astro/
 
-Sitemap: https://www.jjwnb.top/sitemap.xml
+Sitemap: https://www.jjwnb.top/sitemap-index.xml

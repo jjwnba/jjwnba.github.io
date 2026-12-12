@@ -45,7 +45,7 @@
       const response = await fetch('/music/playlist.json', { signal: AbortSignal.timeout(8000) })
       if (!response.ok) throw new Error('歌单加载失败')
       const data = await response.json()
-      tracks = data.tracks.filter(t => typeof t.src === 'string' && t.src.startsWith('/music/audio/'))
+      tracks = data.tracks.filter(t => typeof t.src === 'string' && (t.src.startsWith('/music/audio/') || /^https?:\/\//.test(t.src)))
       if (!tracks.length) throw new Error('歌单中没有音频')
       find('.music-list').replaceChildren(...tracks.map((t, i) => {
         const li = document.createElement('li'), button = document.createElement('button')
@@ -127,6 +127,6 @@
   })
   audio.addEventListener('ended', () => { state(false); if (tracks.length === 1) { audio.currentTime = 0; resume() } else next() })
   audio.addEventListener('error', () => { failed.add(current); state(false); status('音频加载失败，请点下一首或从歌单重试') })
-  // Deliberately retain audio across panel collapse, tab visibility and Butterfly PJAX navigation.
+  // Lives outside Swup's <main> container, so playback persists seamlessly across ALL pages including /bangumis/.
   load().catch(() => status('歌单加载失败，点击唱片重试'))
 })()

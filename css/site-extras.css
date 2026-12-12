@@ -1,0 +1,147 @@
+/* 1. Live2D container & speech bubble styling */
+#live2d-widget {
+  z-index: 900 !important;
+  pointer-events: none !important;
+}
+
+#live2d-widget canvas,
+#live2d-widget #live2dcanvas {
+  pointer-events: auto !important;
+  cursor: pointer;
+  touch-action: auto;
+}
+
+#live2d-widget .live2d-widget-dialog-container {
+  pointer-events: none !important;
+  width: 220px !important;
+  left: 50% !important;
+  right: auto !important;
+  top: -10px !important;
+  transform: translateX(-50%) !important;
+}
+
+#live2d-widget .live2d-widget-dialog {
+  position: relative !important;
+  display: block !important;
+  width: fit-content !important;
+  max-width: 210px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 8px 14px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16) !important;
+  color: #1e293b !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  transition: opacity 0.25s ease !important;
+  word-break: break-word !important;
+}
+
+#live2d-widget .live2d-widget-dialog::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border-right: 1px solid rgba(148, 163, 184, 0.35);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+html.dark #live2d-widget .live2d-widget-dialog {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45) !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark #live2d-widget .live2d-widget-dialog::after {
+  background: rgba(15, 23, 42, 0.88);
+  border-right-color: rgba(148, 163, 184, 0.28);
+  border-bottom-color: rgba(148, 163, 184, 0.28);
+}
+
+@media (max-width: 1023px) {
+  #live2d-widget {
+    display: none !important;
+  }
+}
+
+/* 2. Homepage Hero Banner Overlay */
+#jjw-hero-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+body.is-home-page #jjw-hero-overlay {
+  opacity: 1;
+}
+
+body.is-home-page #jjw-scroll-down {
+  pointer-events: auto;
+  animation: jjw-float-down 2.2s ease-in-out infinite;
+}
+
+@keyframes jjw-float-down {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 8px);
+  }
+}
+
+.jjw-hero-title {
+  text-shadow: 0 4px 20px rgba(15, 23, 42, 0.55);
+}
+
+.jjw-hero-subtitle {
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+}
+
+.jjw-type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: jjw-blink 1s step-end infinite;
+}
+
+@keyframes jjw-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 3. Translation status toast */
+#translation-status {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 10001;
+  max-width: min(90vw, 520px);
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+#translation-status[hidden] {
+  display: none;
+}
